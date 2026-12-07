@@ -30,7 +30,7 @@
   "homepage": "https://vibecubeai.xyz/cube-video",
   "repository": {
     "type": "git",
-    "url": "https://github.com/basharkadroai/cube-video.git"
+    "url": "git+https://github.com/basharkadroai/cube-video.git"
   },
   "bugs": {
     "url": "https://github.com/basharkadroai/cube-video/issues",

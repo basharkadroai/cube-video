@@ -44,7 +44,7 @@ node cube-video.mjs deactivate        # Release this machine's seat (2 seats per
 
 - **Zero lifecycle scripts**: This package has **no** `preinstall`, `install`, or `postinstall` scripts in `package.json`.
 - **Plain, un-obfuscated source**: `cube-video.mjs` is ~250 lines of readable Node.js ESM using built-in Node modules only.
-- **Inspectable before running**: Read the full CLI source right here on GitHub ([`cube-video.mjs`](https://github.com/basharkadroai/cube-video/blob/main/cube-video.mjs)), on npm (`realmoneylabs`), or directly at [https://vibecubeai.xyz/dl/cube-video.mjs](https://vibecubeai.xyz/dl/cube-video.mjs).
+- **Inspectable before running**: Read the full CLI source right here on GitHub ([`cube-video.mjs`](https://github.com/basharkadroai/cube-video/blob/main/cube-video.mjs)), on npm ([`basharkadroai`](https://www.npmjs.com/~basharkadroai)), or directly at [https://vibecubeai.xyz/dl/cube-video.mjs](https://vibecubeai.xyz/dl/cube-video.mjs).
 - **What `init` does**: Creates `./cube-video`, downloads the official engine archive from `https://vibecubeai.xyz/api/cube-video/download`, extracts it with system `tar`, and runs `npm install` inside `cube-video/video/_remotion`.
 - **100% local execution**: Never reads browser profiles, cookies, saved passwords, or unrelated directories. Your scripts, voiceovers, footage, and renders stay on your machine.
 
