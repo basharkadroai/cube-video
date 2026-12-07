@@ -1,0 +1,39 @@
+{
+  "name": "cube-video",
+  "version": "1.9.1",
+  "description": "Cube Video by VibeCube AI — a 100% local AI motion-graphics video creator and timeline editor for local coding agents (Claude Code, Codex, Cursor, Gemini CLI).",
+  "author": "VibeCube AI <support@vibecubeai.xyz> (https://vibecubeai.xyz)",
+  "type": "module",
+  "bin": {
+    "cube-video": "cube-video.mjs"
+  },
+  "files": [
+    "cube-video.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cube-video",
+    "vibecube",
+    "video",
+    "motion-graphics",
+    "ai-video-editor",
+    "remotion",
+    "claude-code",
+    "codex",
+    "cursor",
+    "explainer"
+  ],
+  "homepage": "https://vibecubeai.xyz/cube-video",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/basharkadroai/cube-video.git"
+  },
+  "bugs": {
+    "url": "https://github.com/basharkadroai/cube-video/issues",
+    "email": "support@vibecubeai.xyz"
+  },
+  "license": "SEE LICENSE IN https://vibecubeai.xyz/cube-video"
+}
