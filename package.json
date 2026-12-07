@@ -1,7 +1,7 @@
 {
   "name": "cube-video",
   "version": "1.9.1",
-  "description": "Cube Video by VibeCube AI — a 100% local AI motion-graphics video creator and timeline editor for local coding agents (Claude Code, Codex, Cursor, Gemini CLI).",
+  "description": "Cube Video by VibeCube AI — all-in-one 100% local AI video studio, creator, live timeline editor, voice-synced captioner, and AI clipper for local coding agents (Claude Code, Codex, Cursor, Gemini CLI).",
   "author": "VibeCube AI <support@vibecubeai.xyz> (https://vibecubeai.xyz)",
   "type": "module",
   "bin": {
@@ -17,10 +17,11 @@
   "keywords": [
     "cube-video",
     "vibecube",
-    "video",
-    "motion-graphics",
+    "ai-video-studio",
     "ai-video-editor",
-    "remotion",
+    "video-clipper",
+    "captions",
+    "motion-graphics",
     "claude-code",
     "codex",
     "cursor",
