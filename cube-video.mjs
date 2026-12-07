@@ -25,7 +25,7 @@ import { Readable } from 'node:stream';
 import { tmpdir } from 'node:os';
 
 /* the installer's own version — build.mjs checks it against cli/package.json and writes it into the engine's engine.json */
-const VERSION = '1.9.1';
+const VERSION = '1.9.2';
 /* overridable for tests only (a local .tar.gz / .json path or another URL) */
 const DOWNLOAD = process.env.CUBE_VIDEO_DOWNLOAD || 'https://vibecubeai.xyz/api/cube-video/download';
 const LATEST = process.env.CUBE_VIDEO_LATEST || 'https://vibecubeai.xyz/api/cube-video/version';

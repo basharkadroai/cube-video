@@ -1,6 +1,6 @@
 {
   "name": "cube-video",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "description": "Cube Video by VibeCube AI — all-in-one 100% local AI video studio, creator, live timeline editor, voice-synced captioner, and AI clipper for local coding agents (Claude Code, Codex, Cursor, Gemini CLI).",
   "author": "VibeCube AI <support@vibecubeai.xyz> (https://vibecubeai.xyz)",
   "type": "module",
