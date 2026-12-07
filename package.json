@@ -1,6 +1,6 @@
 {
   "name": "cube-video",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "description": "Cube Video by VibeCube AI — all-in-one 100% local AI video studio, creator, live timeline editor, voice-synced captioner, and AI clipper for local coding agents (Claude Code, Codex, Cursor, Gemini CLI).",
   "author": "VibeCube AI <support@vibecubeai.xyz> (https://vibecubeai.xyz)",
   "type": "module",
@@ -9,7 +9,8 @@
   },
   "files": [
     "cube-video.mjs",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=20"
@@ -36,5 +37,5 @@
     "url": "https://github.com/basharkadroai/cube-video/issues",
     "email": "support@vibecubeai.xyz"
   },
-  "license": "SEE LICENSE IN https://vibecubeai.xyz/cube-video"
+  "license": "MIT"
 }

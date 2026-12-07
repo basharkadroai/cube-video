@@ -25,7 +25,7 @@ import { Readable } from 'node:stream';
 import { tmpdir } from 'node:os';
 
 /* the installer's own version — build.mjs checks it against cli/package.json and writes it into the engine's engine.json */
-const VERSION = '1.9.2';
+const VERSION = '1.9.3';
 /* overridable for tests only (a local .tar.gz / .json path or another URL) */
 const DOWNLOAD = process.env.CUBE_VIDEO_DOWNLOAD || 'https://vibecubeai.xyz/api/cube-video/download';
 const LATEST = process.env.CUBE_VIDEO_LATEST || 'https://vibecubeai.xyz/api/cube-video/version';
@@ -49,12 +49,23 @@ const lic = async () => { const h = home(); if (!h || !existsSync(join(h, 'licen
 /* the newest engine, unpacked into dir (from inside it, so no folder path is ever an argument to tar) */
 async function unpackLatest(dir) {
   const tgz = join(tmpdir(), `cube-video-${Date.now()}.tar.gz`);
+  let expectedSha = null;
   if (existsSync(DOWNLOAD)) copyFileSync(DOWNLOAD, tgz);
   else {
+    const meta = await latest().catch(() => null);
+    if (meta && typeof meta.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(meta.sha256)) {
+      expectedSha = meta.sha256.toLowerCase();
+    }
     const r = await fetch(DOWNLOAD, { redirect: 'follow' });
     if (!r.ok) fail(`download failed (${r.status}) — try again in a minute`);
     await pipeline(Readable.fromWeb(r.body), createWriteStream(tgz));
   }
+  const actualSha = sha(tgz);
+  if (expectedSha && actualSha !== expectedSha) {
+    rmSync(tgz, { force: true });
+    fail(`download integrity check failed (expected SHA-256 ${expectedSha.slice(0, 12)}…, got ${actualSha.slice(0, 12)}…) — aborting without extracting`);
+  }
+  if (expectedSha) say(`\x1b[32m✓\x1b[0m verified archive SHA-256 (${actualSha.slice(0, 12)}…)`);
   const ok = run(TAR, ['-xzf', tgz], dir);
   rmSync(tgz, { force: true });
   if (!ok) fail('could not unpack the download (tar is built into Windows 10+, macOS and Linux)');
