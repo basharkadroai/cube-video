@@ -25,7 +25,9 @@ import { Readable } from 'node:stream';
 import { tmpdir } from 'node:os';
 
 /* the installer's own version — build.mjs checks it against cli/package.json and writes it into the engine's engine.json */
-const VERSION = '1.9.3';
+const VERSION = '1.9.4';
+/* self-contained engine bundled inside the npm package (no remote tarball download during init) */
+const BUNDLED_ENGINE = join(dirname(fileURLToPath(import.meta.url)), 'engine');
 /* overridable for tests only (a local .tar.gz / .json path or another URL) */
 const DOWNLOAD = process.env.CUBE_VIDEO_DOWNLOAD || 'https://vibecubeai.xyz/api/cube-video/download';
 const LATEST = process.env.CUBE_VIDEO_LATEST || 'https://vibecubeai.xyz/api/cube-video/version';
@@ -189,13 +191,18 @@ async function init() {
   const major = Number(process.versions.node.split('.')[0]);
   if (major < 20) fail(`Node ${process.versions.node} is too old — install Node 20 or newer (nodejs.org) and run this again.`);
   mkdirSync(dir, { recursive: true });
-  say('downloading Cube Video…');
-  await unpackLatest(dir);
-  say('installing the engine (a few minutes the first time)…');
+  if (existsSync(join(BUNDLED_ENGINE, 'engine.json'))) {
+    say('setting up Cube Video…');
+    cpSync(BUNDLED_ENGINE, dir, { recursive: true });
+  } else {
+    say('downloading Cube Video…');
+    await unpackLatest(dir);
+  }
+  say('installing dependencies (a few minutes the first time)…');
   if (!npm(['install', '--no-audit', '--no-fund'], join(dir, 'video', '_remotion'))) fail('npm install failed — see the messages above');
   /* the command itself, into the folder: from now on `node cube-video.mjs <command>` there */
   const me = dirname(fileURLToPath(import.meta.url));
-  if (!existsSync(join(dir, 'cube-video.mjs'))) copyFileSync(join(me, 'cube-video.mjs'), join(dir, 'cube-video.mjs'));
+  copyFileSync(join(me, 'cube-video.mjs'), join(dir, 'cube-video.mjs'));
   /* setup checks the machine and exits 1 when something is still missing — say so, don't claim it's done */
   const ready = existsSync(join(dir, 'setup.mjs')) ? run(process.execPath, ['setup.mjs'], dir) : true;
   if (!ready) {

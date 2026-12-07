@@ -6,7 +6,15 @@ Describe your video or drop a script, voiceover, stream, podcast, or screen reco
 
 ## Quick Start
 
-Run in your **Terminal** or **Command Prompt** (or inside a local coding agent — not in cloud web chat apps):
+### With an AI Coding Agent (Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Cline, opencode)
+
+Paste this prompt into your local AI coding agent:
+
+```text
+Set up Cube Video for me and help me make my first video. Fetch https://vibecubeai.xyz/get-started.md and follow it.
+```
+
+### Or directly in your Terminal / Command Prompt
 
 ```bash
 npx cube-video init
@@ -43,12 +51,11 @@ node cube-video.mjs deactivate        # Release this machine's seat (2 seats per
 ## Security & Transparency
 
 - **Zero lifecycle scripts**: This package has **no** `preinstall`, `install`, or `postinstall` scripts in `package.json`.
-- **Plain, un-obfuscated source**: `cube-video.mjs` is ~250 lines of readable Node.js ESM using built-in Node modules only.
-- **Inspectable before running**: Read the full CLI source right here on GitHub ([`cube-video.mjs`](https://github.com/basharkadroai/cube-video/blob/main/cube-video.mjs)), on npm ([`basharkadroai`](https://www.npmjs.com/~basharkadroai)), or directly at [https://vibecubeai.xyz/dl/cube-video.mjs](https://vibecubeai.xyz/dl/cube-video.mjs).
-- **SHA-256 archive verification**: Before extracting a single file, `cube-video.mjs` verifies the downloaded archive's SHA-256 hash against the published checksum at `https://vibecubeai.xyz/api/cube-video/version` and aborts immediately on any mismatch.
-- **What `init` does**: Creates `./cube-video`, downloads the official engine archive from `https://vibecubeai.xyz/api/cube-video/download`, verifies its SHA-256 checksum, extracts it with system `tar`, and runs `npm install` inside `cube-video/video/_remotion`.
+- **Self-contained npm package (no remote tarball download on `init`)**: Every file needed for `npx cube-video init` is bundled directly inside this npm package and scanned by npm — `init` copies the bundled workspace into `./cube-video` and runs `npm install` inside `cube-video/video/_remotion`.
+- **Plain, un-obfuscated launcher**: `cube-video.mjs` is ~260 lines of readable Node.js ESM using built-in Node modules only ([`cube-video.mjs`](https://github.com/basharkadroai/cube-video/blob/main/cube-video.mjs) · [`vibecubeai.xyz/dl/cube-video.mjs`](https://vibecubeai.xyz/dl/cube-video.mjs)).
+- **SHA-256 verification for updates**: `npx cube-video update` verifies downloaded update archives against the published SHA-256 at `https://vibecubeai.xyz/api/cube-video/version` before extracting a single file.
 - **100% local execution**: Never reads browser profiles, cookies, saved passwords, or unrelated directories. Your scripts, voiceovers, footage, and renders stay on your machine.
-- **Licensing**: This CLI launcher is MIT-licensed ([`LICENSE`](./LICENSE)); the Cube Video studio engine downloaded at runtime is commercial software by VibeCube AI (free trial included).
+- **Licensing**: This CLI launcher is MIT-licensed ([`LICENSE`](./LICENSE)); the Cube Video studio engine bundled inside is commercial software by VibeCube AI (free trial included).
 
 ## Trial & Licensing
 
