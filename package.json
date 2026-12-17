@@ -40,7 +40,6 @@
   },
   "license": "SEE LICENSE IN LICENSE",
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }
