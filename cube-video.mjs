@@ -24,7 +24,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 /* the installer's own version — build.mjs checks it against cli/package.json and writes it into the engine's engine.json */
-const VERSION = '1.10.1';
+const VERSION = '1.10.2';
 const PKG_NAME = 'cube-video';
 /* self-contained engine bundled inside the npm package (never downloads a secondary remote tarball) */
 const HERE_CLI = dirname(fileURLToPath(import.meta.url));

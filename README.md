@@ -11,7 +11,7 @@ Describe your video or drop a script, voiceover, stream, podcast, or screen reco
 Paste this prompt into your local AI coding agent:
 
 ```text
-Set up Cube Video in ./cube-video using `npx cube-video@latest init`, then read `cube-video/AGENTS.md` and help me make my first video.
+Set up Cube Video in ./cube-video using `npx cube-video@latest init`, then read `cube-video/AGENTS.md` and help me make my first video. (If Node.js 20+ isn't installed yet, download the official portable Node 22 LTS archive from nodejs.org into ~/.cube-video/node without sudo or Homebrew and run npx with it — FFmpeg is bundled automatically.)
 ```
 
 ### Or directly in your Terminal / Command Prompt
@@ -46,9 +46,10 @@ node cube-video.mjs shortcut          # Optional: install Desktop / Start Menu s
 ## Requirements
 
 - **OS**: Windows, macOS, or Linux
-- **Node.js**: `20+`
-- **FFmpeg** & **Python 3** (the installer runs `setup.mjs` and prints the exact command for anything missing)
-- A local AI coding agent (Claude Code, Codex, Cursor, Gemini CLI, etc.)
+- **Node.js**: `20+` (on a fresh Mac/Linux without Homebrew or sudo, an agent can extract the official portable Node 22 LTS archive from `nodejs.org` directly into `~/.cube-video/node`)
+- **FFmpeg**: **Bundled automatically** via Remotion (`@remotion/compositor-*`) — no Homebrew or separate FFmpeg install needed
+- **Python 3**: Optional (only needed if you opt into `node setup.mjs --full` for Whisper word-timing captions, OCR, or AI clipping)
+- A local AI coding agent (Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, etc.)
 
 ## Security & Transparency
 
