@@ -11,13 +11,13 @@ Describe your video or drop a script, voiceover, stream, podcast, or screen reco
 Paste this prompt into your local AI coding agent:
 
 ```text
-Set up Cube Video in ./cube-video using `npx cube-video init`, then read `cube-video/AGENTS.md` and help me make my first video.
+Set up Cube Video in ./cube-video using `npx cube-video@latest init`, then read `cube-video/AGENTS.md` and help me make my first video.
 ```
 
 ### Or directly in your Terminal / Command Prompt
 
 ```bash
-npx cube-video init
+npx cube-video@latest init
 ```
 
 Then open the `cube-video` folder in your local coding agent and ask for a video.
@@ -54,7 +54,7 @@ node cube-video.mjs shortcut          # Optional: install Desktop / Start Menu s
 
 - **Zero lifecycle scripts**: `package.json` contains **no** `preinstall`, `install`, or `postinstall` scripts.
 - **Zero obfuscated code**: Every JavaScript file in the package — including `cube-video.mjs` and `engine/license.mjs` (~7.7 KB) — is plain, human-readable ESM so users and AI agents can audit every line before running.
-- **Self-contained npm package & npm-only updates**: `npx cube-video init` copies the bundled workspace directly from this npm package, and `npx cube-video@latest update` updates strictly from npm (`registry.npmjs.org`) — zero secondary tarball downloads or remote script execution from `vibecubeai.xyz`.
+- **Self-contained npm package & npm-only updates**: `npx cube-video@latest init` copies the bundled workspace directly from this npm package, and `npx cube-video@latest update` updates strictly from npm (`registry.npmjs.org`) — zero secondary tarball downloads or remote script execution from `vibecubeai.xyz`.
 - **Lightweight `init` (opt-in add-ons)**: `init` installs only the core Node/Remotion dependencies in `./cube-video/video/_remotion` and checks prerequisites (`setup.mjs --core`). Optional Python ML packages (Whisper, OCR, yt-dlp) and Desktop shortcuts are never installed silently — opt in anytime with `node setup.mjs --full` or `node cube-video.mjs shortcut`.
 - **Exact network access**:
   - `registry.npmjs.org` — installing dependencies and checking/applying npm updates

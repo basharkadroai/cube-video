@@ -2,7 +2,7 @@
 /*
   cube-video — install and run Cube Video, the local AI video studio, on your own machine.
 
-    npx cube-video init [folder]          scaffold Cube Video into a folder (default ./cube-video)
+    npx cube-video@latest init [folder]   scaffold Cube Video into a folder (default ./cube-video)
     npx cube-video@latest update          update an existing Cube Video folder from npm (keeps your videos)
     node cube-video.mjs activate <key>    activate your license key (monthly or lifetime) on this machine
     node cube-video.mjs status            show the license status
@@ -268,7 +268,7 @@ async function main() {
     default:
       say(`cube-video — the AI motion-graphics video engine, on your machine
 
-  npx cube-video init [folder]          scaffold Cube Video locally (free trial included)
+  npx cube-video@latest init [folder]   scaffold Cube Video locally (free trial included)
   then, inside the folder:
   node cube-video.mjs open [video]      open Cube Video (no AI agent needed)
   node cube-video.mjs tray              start the system tray icon (Windows)
