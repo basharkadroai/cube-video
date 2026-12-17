@@ -257,9 +257,9 @@ async function main() {
       const h = home();
       if (!h) fail('run this inside your Cube Video folder (the one init made)');
       if (WIN) {
-        const vbs = join(h, 'tray', 'launch-cube-video-tray.vbs');
-        if (!existsSync(vbs)) fail('tray launcher not found — run `node cube-video.mjs update` first');
-        spawn('wscript.exe', [vbs], { detached: true, windowsHide: true, stdio: 'ignore' }).unref();
+        const trayPs1 = join(h, 'tray', 'cube-video-tray.ps1');
+        if (!existsSync(trayPs1)) fail('tray launcher not found — run `npx cube-video@latest update` first');
+        spawn('powershell.exe', ['-STA', '-NoProfile', '-WindowStyle', 'Hidden', '-File', trayPs1], { detached: true, windowsHide: true, stdio: 'ignore' }).unref();
         return say('\x1b[32m✓\x1b[0m Cube Video tray icon started');
       }
       const startDesk = join(h, 'tray', 'start-desk.mjs');
