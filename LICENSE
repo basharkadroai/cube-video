@@ -22,5 +22,6 @@ SOFTWARE.
 
 ---
 Note: This MIT license applies strictly to this open CLI launcher (`cube-video.mjs`,
-`package.json`, `README.md`). The Cube Video studio engine downloaded at runtime is
-commercial proprietary software licensed separately at https://vibecubeai.xyz/cube-video.
+`package.json`, `README.md`). The Cube Video studio engine bundled in `engine/` is
+commercial software licensed separately at https://vibecubeai.xyz/cube-video (free
+watermarked trial included).
